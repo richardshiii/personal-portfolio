@@ -1,0 +1,51 @@
+filename,label_name,p_reported,cause,note
+reported-1021.jpg,reported,7.308074e-07,Temporary patch / work in progress,Fresh black asphalt and cones: looks like a repair already started
+closed-944.jpg,closed,0.99999166,Closed photo still shows damage,Bricks around the tree pit are still uneven
+closed-192.jpg,closed,0.9999759,Close-up framing,"Close-up with a finger pointing at a lifted edge, styled like a resident's report photo"
+closed-384.jpg,closed,0.9999074,Image quality / lighting,Night photo; cracked asphalt still visible
+reported-729.jpg,reported,0.00010019051,"Damage small, distant or subtle",Wide alley shot; damage is far away and hard to see
+closed-79.jpg,closed,0.99987864,Closed photo still shows damage,Wet road with potholes still visible
+reported-423.jpg,reported,0.00014322501,Temporary patch / work in progress,Cone on gravel fill next to a new slab
+closed-166.jpg,closed,0.9997608,Repair looks like damage,Mismatched replacement bricks read as broken bricks
+closed-570.jpg,closed,0.9997557,Closed photo still shows damage,Hole in the bricks at the base of the poles
+closed-537.jpg,closed,0.9997354,Close-up framing,Close-up of a stained concrete patch
+reported-793.jpg,reported,0.00046764466,"Damage small, distant or subtle",Pole base; damage not clearly visible (pair: closed-793)
+closed-1066.jpg,closed,0.99947864,Temporary patch / work in progress,"Slab removed, gravel bed and cone: work not finished"
+closed-1145.jpg,closed,0.9994061,Repair looks like damage,Asphalt patch and chipped curb corner
+closed-1032.jpg,closed,0.9993678,Repair looks like damage,White sealant along a filled crack looks like the crack itself
+closed-352.jpg,closed,0.9992823,Distracting content,Doorway and brick wall fill the frame; sidewalk looks intact
+reported-222.jpg,reported,0.0009882988,"Damage small, distant or subtle",Wide street view; small damage at the base of the wall
+closed-281.jpg,closed,0.9987664,Temporary patch / work in progress,Unpaved gravel strip in front of a stone wall
+reported-702.jpg,reported,0.0016841094,Distracting content,"Clear broken slabs, but yellow utility paint markings (a crew-photo cue)"
+closed-6.jpg,closed,0.9979479,Repair looks like damage,Fresh black patch plus a strong shadow
+closed-730.jpg,closed,0.99747366,Distracting content,Bicycle in the middle of an intact brick sidewalk
+reported-249.jpg,reported,0.0029357194,Unusual hazard type,Utility cover lifted off its hole: a hazard that isn't a crack (pair: closed-249)
+closed-398.jpg,closed,0.9970329,Repair looks like damage,Darker replacement bricks in front of a doorway
+closed-249.jpg,closed,0.99692863,Repair looks like damage,Large asphalt patch around a utility cover (pair: reported-249)
+reported-574.jpg,reported,0.0042693024,Distracting content,Person and car in frame; broken slabs below
+closed-566.jpg,closed,0.99571675,No obvious cause,Intact herringbone brick sidewalk; no clear reason
+closed-1070.jpg,closed,0.9954886,Close-up framing,Close-up of brick edges (pair: reported-1070)
+closed-1149.jpg,closed,0.99535525,Closed photo still shows damage,Bare tree pit with soil spilling onto the sidewalk
+closed-383.jpg,closed,0.9951048,Before/after look similar,Uneven bricks still visible after closure (pair: reported-383)
+closed-686.jpg,closed,0.99418736,Temporary patch / work in progress,"Cones, barriers and caution tape: construction still under way"
+closed-1060.jpg,closed,0.9936977,Distracting content,Street sign and lamppost dominate; brick corner looks fine
+reported-449.jpg,reported,0.007138401,Temporary patch / work in progress,Gravel fill with a cone: temporary fix already in place
+closed-725.jpg,closed,0.9924326,Not a sidewalk surface,Mostly overgrown vegetation and a fence
+closed-923.jpg,closed,0.99205196,Not a sidewalk surface,"Construction fence and a lot, not a sidewalk"
+reported-1070.jpg,reported,0.008185696,"Damage small, distant or subtle",Close-up of bricks with only slight unevenness (pair: closed-1070)
+reported-116.jpg,reported,0.0090422565,Temporary patch / work in progress,Fresh asphalt patch with a cone in a bike lane
+reported-1034.jpg,reported,0.009446636,"Damage small, distant or subtle",Wide driveway shot; damage not visible
+reported-824.jpg,reported,0.00990141,Not a sidewalk surface,Letterboxed photo of a truck on the street
+reported-280.jpg,reported,0.010165977,Temporary patch / work in progress,Gravel fill with a cone
+closed-1132.jpg,closed,0.98719156,Distracting content,Row of cones along the curb and a long shadow
+reported-983.jpg,reported,0.013570764,Temporary patch / work in progress,Bricks removed and dirt exposed: looks like work in progress
+reported-364.jpg,reported,0.01401742,Before/after look similar,Nearly identical to its closed photo; no visible damage (pair: closed-364)
+reported-455.jpg,reported,0.014188984,Image quality / lighting,Strong fence shadows hide the brick surface
+closed-788.jpg,closed,0.9857885,Closed photo still shows damage,Cracked asphalt and stained bricks remain
+closed-364.jpg,closed,0.9854235,Before/after look similar,Nearly identical to its reported photo (pair: reported-364)
+reported-31.jpg,reported,0.015126366,Image quality / lighting,Heavy lens glare; a broken curb stone underneath
+closed-783.jpg,closed,0.98473686,Repair looks like damage,Patched road surface in a wide street view
+closed-793.jpg,closed,0.98470914,Repair looks like damage,New concrete around a pole base (pair: reported-793)
+closed-464.jpg,closed,0.9843634,No obvious cause,Clean concrete next to a fire hydrant; no clear reason
+closed-626.jpg,closed,0.9839843,Close-up framing,Close-up of a manhole cover
+reported-383.jpg,reported,0.016143199,Before/after look similar,Broken bricks and debris; its closed photo looks similar (pair: closed-383)
