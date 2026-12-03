@@ -1,0 +1,10 @@
+# Data provided for a hiring exercise; not redistributed
+data/*.csv
+
+# R / OS
+.Rhistory
+.RData
+.Rproj.user/
+*_files/
+*_cache/
+.DS_Store

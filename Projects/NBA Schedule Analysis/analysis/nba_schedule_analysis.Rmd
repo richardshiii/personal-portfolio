@@ -1,0 +1,541 @@
+---
+title: "NBA Schedule Analysis: Rest, Density and Strength of Schedule"
+author: "Kewei (Richard) Shi"
+date: "Originally completed October 2025 · revised December 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 9, fig.height = 4.5)
+```
+
+# About this analysis
+
+I completed this analysis in October 2025 as a take-home exercise for a data science role with an NBA team. It covers ten seasons of NBA schedules (2014-15 to 2023-24) and a draft of the 2024-25 schedule for two teams, and answers four groups of questions:
+
+1. **Schedule density:** how often teams play 4 games in 6 nights, and whether some teams get it worse than others
+2. **A defensive split:** one team's opponent shooting when opponents were on the second night of a back-to-back
+3. **Trends and a visual tool:** how schedules have changed over ten seasons, and an interactive tool to read a team's season at a glance
+4. **Modeling:** how many wins each team gained or lost from its schedule, 2019-20 to 2023-24
+
+The questions are summarized in my own words. The data was provided by the team for the exercise and is not included in this repository (see `data/README.md`).
+
+**Revised after submission.** Revisiting this work in December 2026, I found and fixed two errors and tightened two answers. The changes are listed in the [revision log](#revision-log) at the end; original answers are kept there for comparison.
+
+## Answers at a glance
+
+| Question | Answer |
+| --- | --- |
+| 4-in-6 stretches in OKC's 80-game 2024-25 draft | **26** |
+| League average 4-in-6 stretches per team-season (per 82 games), 2014-15 to 2023-24 | **25.1** |
+| Most / fewest 4-in-6 stretches on average | **CHA (28.1)** / **NYK (22.2)** |
+| Is that gap more than chance? | **Not clearly:** a shuffle test puts it at the edge of chance (p ≈ 0.06) |
+| BKN defensive eFG%, 2023-24 | **54.3%**; **53.5%** when the opponent was on the 2nd night of a back-to-back |
+| Most helped / most hurt by schedule, 2019-20 to 2023-24 | **MIL (+4.1 wins)** / **SAS (−5.0 wins)** |
+
+# Setup and data
+
+Four files are used: every regular-season game from 2014-15 to 2023-24 (one row per team per game), the 80-game 2024-25 drafts for OKC and DEN, arena locations, and team box-score totals per game.
+
+```{r load-data}
+library(tidyverse)
+library(plotly)
+
+data_dir <- if (dir.exists("data")) "data" else "../data"
+needed <- c("schedule.csv", "schedule_24_partial.csv", "locations.csv", "team_game_data.csv")
+missing <- needed[!file.exists(file.path(data_dir, needed))]
+if (length(missing) > 0) stop("Missing data files in data/: ", paste(missing, collapse = ", "),
+                               ". See data/README.md.")
+
+schedule       <- read_csv(file.path(data_dir, "schedule.csv"))
+draft_schedule <- read_csv(file.path(data_dir, "schedule_24_partial.csv"))
+locations      <- read_csv(file.path(data_dir, "locations.csv"))
+game_data      <- read_csv(file.path(data_dir, "team_game_data.csv"))
+
+# Data checks: valid coordinates, proper dates, binary flags, no duplicates or negative counts
+locations <- locations %>%
+  distinct(team, .keep_all = TRUE) %>%
+  filter(between(latitude, -90, 90), between(longitude, -180, 180))
+
+schedule <- schedule %>%
+  mutate(gamedate = as.Date(gamedate)) %>%
+  filter(!is.na(team), !is.na(opponent), !is.na(gamedate), home %in% c(0, 1), win %in% c(0, 1)) %>%
+  distinct()
+
+draft_schedule <- draft_schedule %>%
+  mutate(gamedate = as.Date(gamedate)) %>%
+  filter(!is.na(team), !is.na(opponent), !is.na(gamedate), home %in% c(0, 1), win %in% c(0, 1)) %>%
+  distinct()
+
+game_data <- game_data %>%
+  mutate(gamedate = as.Date(gamedate)) %>%
+  filter(!is.na(nbagameid), !is.na(gamedate),
+         off_home %in% c(0, 1), def_home %in% c(0, 1), off_win %in% c(0, 1), def_win %in% c(0, 1)) %>%
+  mutate(across(fg2made:shotattemptpoints, ~ if_else(. < 0, NA_real_, .))) %>%
+  distinct()
+
+tibble(file = c("locations", "schedule", "draft_schedule", "game_data"),
+       rows = c(nrow(locations), nrow(schedule), nrow(draft_schedule), nrow(game_data)))
+```
+
+**Coding note:** `home = 1` means the team was at home. On opening night of 2024-25, OKC played at Denver, and the DEN row has `home = 1`.
+
+# Part 1: Schedule density
+
+## Q1. 4-in-6 stretches in OKC's 2024-25 draft
+
+A game counts as a "4-in-6" when it is the 4th game played over the past 6 nights. Stretches can overlap. With games sorted by date, that's true when the game three games earlier was at most 5 days before.
+
+```{r q1}
+okc_4in6 <- draft_schedule %>%
+  filter(team == "OKC") %>%
+  arrange(gamedate) %>%
+  mutate(four_in_six = (gamedate - lag(gamedate, 3)) <= 5)
+
+sum(okc_4in6$four_in_six, na.rm = TRUE)
+```
+
+**Answer:** 26 4-in-6 stretches.
+
+## Q2. League average, 2014-15 to 2023-24
+
+Each team-season is scaled to 82 games (2019-20 and 2020-21 were shortened) before averaging.
+
+```{r q2}
+teams_4in6 <- schedule %>%
+  arrange(team, season, gamedate) %>%
+  group_by(team, season) %>%
+  mutate(four_in_six = (gamedate - lag(gamedate, 3)) <= 5) %>%
+  summarise(games = n(), count_4in6 = sum(four_in_six, na.rm = TRUE), .groups = "drop") %>%
+  mutate(adj_4in6 = count_4in6 / games * 82)
+
+round(mean(teams_4in6$adj_4in6), 1)
+```
+
+**Answer:** 25.1 per team-season.
+
+## Q3. Most and fewest, by team
+
+```{r q3}
+team_avg_4in6 <- teams_4in6 %>%
+  group_by(team) %>%
+  summarise(avg_4in6 = mean(adj_4in6), .groups = "drop") %>%
+  arrange(desc(avg_4in6))
+
+bind_rows(head(team_avg_4in6, 1), tail(team_avg_4in6, 1)) %>% mutate(avg_4in6 = round(avg_4in6, 1))
+```
+
+**Answer:** most CHA (28.1), fewest NYK (22.2).
+
+## Q4. Is that gap larger than chance would produce?
+
+The gap between the most and least scheduled teams is 5.9 stretches per season. Some gap is guaranteed: with 30 teams, someone ends up highest and someone lowest. The question is whether 5.9 is larger than random scheduling would give.
+
+**Test:** within each season, shuffle the team labels across team-seasons, recompute the 10-season average per team, and record the max − min gap. Repeating this 5,000 times shows how large the gap gets when teams are interchangeable.
+
+```{r q4}
+observed_gap <- diff(range(team_avg_4in6$avg_4in6))
+
+set.seed(2025)
+shuffled_gaps <- replicate(5000, {
+  teams_4in6 %>%
+    group_by(season) %>%
+    mutate(team = sample(team)) %>%
+    group_by(team) %>%
+    summarise(m = mean(adj_4in6), .groups = "drop") %>%
+    summarise(gap = max(m) - min(m)) %>%
+    pull(gap)
+})
+
+tibble(observed_gap = observed_gap,
+       typical_shuffled_gap = mean(shuffled_gaps),
+       shuffled_95th_pct = quantile(shuffled_gaps, 0.95),
+       p_value = mean(shuffled_gaps >= observed_gap)) %>%
+  mutate(across(everything(), ~ round(., 3)))
+
+p_q4 <- ggplot(tibble(gap = shuffled_gaps), aes(gap)) +
+  geom_histogram(bins = 40, fill = "grey75", color = "white") +
+  geom_vline(xintercept = observed_gap, color = "#257de0", linewidth = 1.2) +
+  annotate("text", x = observed_gap, y = Inf, vjust = 1.5, hjust = -0.05,
+           label = sprintf("Observed CHA–NYK gap: %.1f", observed_gap), color = "#257de0") +
+  labs(title = "The CHA–NYK gap sits at the edge of what chance produces",
+       subtitle = "Max − min gap in 10-season averages, 5,000 shuffles of team labels within each season",
+       x = "Gap between most and least 4-in-6 stretches (per season)", y = "Shuffles") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+p_q4
+```
+
+**Answer:** not clearly beyond chance. Randomly shuffled schedules produce a gap of about 4.7 on average, and a gap of 5.9 or more about 6% of the time. That's suggestive but short of the usual 5% threshold.
+
+There are plausible reasons for a real difference: arena availability (Madison Square Garden hosts many other events), geography, and travel patterns. But ten seasons aren't enough data to separate them from luck with confidence. A sharper test would look at whether the same teams rank high every season, rather than only at the extremes.
+
+## Q5. Brooklyn's defensive eFG%, 2023-24
+
+Defensive eFG% is computed from opponents' shooting in games where BKN was the defensive team: (2-point makes + 1.5 × 3-point makes) / field-goal attempts.
+
+```{r q5}
+efg <- function(df) df %>%
+  summarise(efg = round(100 * sum(fg2made + 1.5 * fg3made) / sum(fgattempted), 1)) %>% pull(efg)
+
+bkn_def <- game_data %>% filter(season == 2023, def_team == "BKN")
+
+# Opponents on the 2nd night of a back-to-back when they played BKN
+opp_b2b_vs_bkn <- schedule %>%
+  filter(season == 2023) %>%
+  group_by(team) %>%
+  arrange(gamedate, .by_group = TRUE) %>%
+  mutate(second_night = replace_na(gamedate - lag(gamedate) == 1, FALSE)) %>%
+  ungroup() %>%
+  filter(second_night, opponent == "BKN") %>%
+  select(gamedate)
+
+c(all_games = efg(bkn_def),
+  opponent_on_b2b = efg(semi_join(bkn_def, opp_b2b_vs_bkn, by = "gamedate")))
+```
+
+**Answer:** 54.3% overall; 53.5% when the opponent was on the 2nd night of a back-to-back.
+
+# Part 2: Trends and a schedule tool
+
+## Trend 1: Fewer back-to-backs, and less spread between teams
+
+Counts are scaled to 82 games so the shortened 2019-20 and 2020-21 seasons are comparable.
+
+```{r trend-b2b}
+b2b_team_season <- schedule %>%
+  group_by(team, season) %>%
+  arrange(gamedate, .by_group = TRUE) %>%
+  mutate(b2b = replace_na(gamedate - lag(gamedate) == 1, FALSE)) %>%
+  summarise(b2b_per82 = sum(b2b) / n() * 82, .groups = "drop")
+
+b2b_trend <- b2b_team_season %>%
+  group_by(season) %>%
+  summarise(league_avg = mean(b2b_per82), most = max(b2b_per82), least = min(b2b_per82), .groups = "drop")
+
+p_b2b <- ggplot(b2b_trend, aes(season)) +
+  geom_ribbon(aes(ymin = least, ymax = most), fill = "#257de0", alpha = 0.12) +
+  geom_line(aes(y = league_avg), color = "#257de0", linewidth = 1.4) +
+  geom_point(aes(y = league_avg), color = "#257de0", size = 2.5) +
+  geom_text(data = b2b_trend %>% filter(season %in% c(2014, 2023)),
+            aes(y = league_avg, label = round(league_avg, 1)), vjust = -1.1, size = 3.6) +
+  scale_x_continuous(breaks = 2014:2023, labels = paste0(2014:2023, "-", substr(2015:2024, 3, 4))) +
+  labs(title = "Back-to-backs fell about 30%, almost all of it before 2019",
+       subtitle = "Back-to-backs per team per 82 games: league average (line) and range across teams (band)",
+       x = NULL, y = "Back-to-backs per 82 games") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"), axis.text.x = element_text(angle = 45, hjust = 1))
+p_b2b
+
+b2b_trend %>% mutate(across(-season, ~ round(., 1)))
+```
+
+The league average fell from about 19 back-to-backs per team in 2014-15 to about 13 by 2018-19, a drop of roughly 30%. The 2020-21 season (built around COVID protocols) briefly went the other way, at about 17. Since then it has stayed flat at about 13–14. The gap between the most and least burdened teams has narrowed too. The schedule is lighter and more even than a decade ago, but the gains have levelled off.
+
+## Trend 2: More two-game series against the same opponent
+
+A "consecutive matchup" is when two teams play each other in back-to-back games on their schedules, within 2 days. Each series is counted once.
+
+```{r trend-series}
+series <- schedule %>%
+  group_by(team, season) %>%
+  arrange(gamedate, .by_group = TRUE) %>%
+  mutate(is_series = opponent == lag(opponent) & (gamedate - lag(gamedate)) <= 2,
+         pair = if_else(team < opponent, paste(team, opponent), paste(opponent, team)),
+         series_id = if_else(is_series, paste(pair, lag(gamedate)), NA_character_)) %>%
+  ungroup() %>%
+  filter(!is.na(series_id)) %>%
+  group_by(season) %>%
+  summarise(series = n_distinct(series_id), .groups = "drop")
+
+p_series <- ggplot(series, aes(season, series)) +
+  geom_col(fill = "#257de0", width = 0.7) +
+  geom_text(aes(label = series), vjust = -0.4, size = 3.6) +
+  scale_x_continuous(breaks = 2014:2023, labels = paste0(2014:2023, "-", substr(2015:2024, 3, 4))) +
+  labs(title = "Two-game series against the same opponent have become routine",
+       subtitle = "Consecutive games between the same two teams within 2 days, per season",
+       x = NULL, y = "Series") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"), axis.text.x = element_text(angle = 45, hjust = 1),
+        panel.grid.major.x = element_blank())
+p_series
+```
+
+These series were rare through 2019-20 (10–21 a season). They jumped to 91 in 2020-21, when the league scheduled same-opponent series to limit travel, and have stayed well above pre-2020 levels since (38–69 a season). Staying in one city for two games cuts travel. It also gives regular-season games a playoff-like rhythm, with adjustments against the same opponent from one night to the next.
+
+## Schedule visualizer
+
+The tool plots every game on a timeline: home games on one row and road games on the other, with schedule flags and travel visible at a glance. Hovering shows the date, opponent, result, rest days, miles travelled to the game, and flags (B2B, 3-in-4, 4-in-6). Travel is the great-circle distance from the previous game's arena; the first game is measured from the team's home arena.
+
+```{r visualizer-functions}
+haversine_miles <- function(lat1, lon1, lat2, lon2) {
+  to_rad <- pi / 180
+  a <- sin((lat2 - lat1) * to_rad / 2)^2 +
+    cos(lat1 * to_rad) * cos(lat2 * to_rad) * sin((lon2 - lon1) * to_rad / 2)^2
+  2 * 3958.8 * asin(sqrt(a))
+}
+
+prepare_team_schedule <- function(draft_df, locations_df, team_code) {
+  home_arena <- locations_df %>% filter(team == team_code)
+  draft_df %>%
+    filter(team == team_code) %>%
+    arrange(gamedate) %>%
+    mutate(site = if_else(home == 1, team, opponent)) %>%        # arena where the game is played
+    left_join(locations_df %>% select(site = team, lat = latitude, lon = longitude, site_tz = timezone),
+              by = "site") %>%
+    mutate(
+      location = if_else(home == 1, "home", "away"),
+      result = if_else(win == 1, "win", "loss"),
+      rest_days = as.integer(gamedate - lag(gamedate) - 1),
+      miles = haversine_miles(lag(lat, default = home_arena$latitude), lag(lon, default = home_arena$longitude),
+                              lat, lon),
+      b2b = replace_na(rest_days == 0, FALSE),
+      three_in_four = replace_na((gamedate - lag(gamedate, 2)) <= 3, FALSE),
+      four_in_six = replace_na((gamedate - lag(gamedate, 3)) <= 5, FALSE),
+      flags = str_squish(paste(if_else(b2b, "B2B", ""), if_else(three_in_four, "3-in-4", ""),
+                               if_else(four_in_six, "4-in-6", ""))),
+      flags = if_else(flags == "", "none", flags)
+    )
+}
+
+plot_team_schedule <- function(team_df, team_name, season_label = "2024-25") {
+  hover <- with(team_df, paste0(
+    "<b>", format(gamedate, "%b %d, %Y"), "</b><br>",
+    if_else(location == "home", "vs ", "at "), opponent, " (", result, ")<br>",
+    "Rest days: ", replace_na(as.character(rest_days), "n/a"), "<br>",
+    "Travel to game: ", round(miles), " mi<br>",
+    "Flags: ", flags))
+  plot_ly(team_df, x = ~gamedate, y = ~location, type = "scatter", mode = "markers",
+          color = ~location, colors = c(home = "#257de0", away = "#f47230"),
+          symbol = ~result, symbols = c(win = "circle", loss = "square"),
+          marker = list(size = ~ 9 + pmin(miles, 2500) / 250, opacity = 0.85,
+                        line = list(color = "black", width = ~ if_else(b2b, 2, 0.5))),
+          text = hover, hoverinfo = "text", height = 380) %>%
+    layout(title = list(text = paste(season_label, team_name, "schedule: home vs road, travel and density"), y = 0.97),
+           xaxis = list(title = ""), yaxis = list(title = "", range = c(-0.6, 1.6)),
+           legend = list(orientation = "h", y = -0.15)) %>%
+    config(scrollZoom = TRUE, displayModeBar = FALSE)
+}
+```
+
+Marker size grows with travel distance, and a thick outline marks the second night of a back-to-back.
+
+```{r visualizer-okc}
+okc <- prepare_team_schedule(draft_schedule, locations, "OKC")
+plot_team_schedule(okc, "OKC")
+```
+
+```{r visualizer-den}
+den <- prepare_team_schedule(draft_schedule, locations, "DEN")
+plot_team_schedule(den, "DEN")
+```
+
+A static version of the same view, used for the README:
+
+```{r visualizer-static, fig.height = 3.2}
+plot_schedule_static <- function(team_df, title) {
+  ggplot(team_df, aes(gamedate, location)) +
+    geom_point(aes(size = miles, color = location, shape = result, stroke = if_else(b2b, 1.4, 0.4)),
+               alpha = 0.85) +
+    scale_color_manual(values = c(home = "#257de0", away = "#f47230"), guide = "none") +
+    scale_shape_manual(values = c(win = 16, loss = 15), name = NULL) +
+    scale_size_continuous(range = c(2, 7), breaks = c(250, 1000, 2000), name = "Miles to game") +
+    scale_x_date(date_breaks = "1 month", date_labels = "%b") +
+    scale_y_discrete(limits = c("away", "home"), labels = c(away = "Road", home = "Home")) +
+    labs(title = title, x = NULL, y = NULL) +
+    theme_minimal(base_size = 12) +
+    theme(plot.title = element_text(face = "bold"), legend.position = "bottom",
+          panel.grid.minor = element_blank())
+}
+p_okc <- plot_schedule_static(okc, "OKC 2024-25 draft: homestand Nov 8–17, then 6 of 7 on the road")
+p_okc
+```
+
+```{r schedule-summary}
+summarise_stretches <- function(team_df) {
+  team_df %>%
+    mutate(stretch = cumsum(location != lag(location, default = ""))) %>%
+    group_by(stretch, location) %>%
+    summarise(start = min(gamedate), end = max(gamedate), games = n(), b2b = sum(b2b),
+              miles = round(sum(miles)), opponents = paste(opponent, collapse = ", "), .groups = "drop") %>%
+    filter(games >= 4) %>%
+    select(-stretch)
+}
+
+summarise_months <- function(team_df) {
+  team_df %>%
+    mutate(month = format(gamedate, "%Y-%m")) %>%
+    group_by(month) %>%
+    summarise(games = n(), home = sum(home), b2b = sum(b2b), four_in_six = sum(four_in_six),
+              miles = round(sum(miles)), .groups = "drop")
+}
+
+summarise_stretches(okc)
+summarise_months(okc)
+```
+
+## Brief: OKC's 2024-25 draft schedule
+
+**Overall.** 80 games (40 home, 40 road), 16 back-to-backs, 26 4-in-6 stretches, and about 42,000 miles of travel. For comparison, the league average was 14.1 back-to-backs per 82 games in 2023-24, so OKC's 16 in 80 games is above recent norms.
+
+**Best stretch: November 8–17.** A six-game homestand (HOU, GSW, LAC, NOP, PHX, DAL) with one back-to-back and about 500 miles of travel. It's the longest homestand of the season and a chance to bank early wins. Smaller homestands follow in early February (Feb 1–7, four games, no back-to-backs) and late March (Mar 27 – Apr 2, four games, no back-to-backs), well timed for the stretch run.
+
+**Hardest stretch: November 25 – December 7.** Right after the homestand comes a four-game West Coast trip (SAC, GSW, LAL, HOU; about 3,100 miles), then two more road games at TOR and NOP. Six of seven games are on the road. December as a whole has the fewest home games (4 of 11) and among the most travel (about 8,000 miles). The mid-December NBA Cup window (two games held out of the draft) is the natural recovery point.
+
+**Also watch:** November and February each have six 4-in-6 stretches, the most of any month, and early January brings a four-game East Coast trip (CLE, NYK, WAS, PHI, Jan 8–14).
+
+**Recommendation:** plan load management around the Nov 25 – Dec 7 road run and the dense November and February blocks. Use the November homestand and the Cup window to manage minutes.
+
+# Part 3: How many wins did the schedule give or take? (2019-20 to 2023-24)
+
+## Approach
+
+A logistic regression predicts each game's result from team strength, home court, the team's own rest (back-to-back, 3-in-4, 4-in-6), whether the **opponent** was on a back-to-back, and opponent strength. Strength is each team's win percentage that season, centered at .500.
+
+The schedule's effect on a team is the difference between:
+
+- its **expected wins with its actual schedule**, and
+- its **expected wins with a league-typical schedule**: for every game, the team's strength and home/away stay fixed, while the schedule situation (rest flags, opponent's rest, opponent strength) is replaced by 300 random draws from that season's league-wide games, averaged.
+
+Summed over five seasons, positive means the schedule added wins.
+
+```{r q9-data}
+q9 <- schedule %>%
+  filter(season >= 2019) %>%
+  arrange(team, season, gamedate) %>%
+  group_by(team, season) %>%
+  mutate(b2b  = replace_na(gamedate - lag(gamedate) == 1, FALSE),
+         in34 = replace_na(gamedate - lag(gamedate, 2) <= 3, FALSE),
+         in46 = replace_na(gamedate - lag(gamedate, 3) <= 5, FALSE)) %>%
+  ungroup()
+
+strength <- q9 %>% group_by(team, season) %>% summarise(win_pct = mean(win), .groups = "drop")
+
+model_data <- q9 %>%
+  left_join(strength, by = c("team", "season")) %>%
+  left_join(strength %>% rename(opponent = team, opp_win_pct = win_pct), by = c("opponent", "season")) %>%
+  left_join(q9 %>% select(season, gamedate, opponent = team, opp_b2b = b2b), by = c("season", "gamedate", "opponent")) %>%
+  mutate(team_strength = win_pct - 0.5, opp_strength = opp_win_pct - 0.5,
+         across(c(b2b, in34, in46, opp_b2b), as.numeric))
+
+colSums(is.na(model_data %>% select(win, home, b2b, in34, in46, opp_b2b, team_strength, opp_strength)))
+```
+
+## Model and diagnostics
+
+```{r q9-model}
+logit_model <- glm(win ~ team_strength + home + b2b + in34 + in46 + opp_b2b + opp_strength,
+                   data = model_data, family = binomial)
+summary(logit_model)
+
+tibble(term = names(coef(logit_model))[-1], odds_ratio = exp(coef(logit_model))[-1]) %>%
+  mutate(odds_ratio = round(odds_ratio, 3))
+```
+
+**Reading the model:**
+
+- **Home court** raises the odds of winning by about 63% (odds ratio ≈ 1.63).
+- **Playing the second night of a back-to-back** lowers the odds by about 23% (≈ 0.77).
+- **Facing an opponent on a back-to-back** raises them by about 35% (≈ 1.35), roughly the mirror image.
+- **3-in-4 and 4-in-6** add nothing once back-to-backs are accounted for (p > 0.3). The fatigue penalty is concentrated in zero-rest games.
+- **Team and opponent strength** dominate, as expected.
+
+A caveat: season win percentage includes the game being predicted, so strength is measured slightly optimistically. That's acceptable for comparing schedules, but not for forecasting.
+
+## Wins gained or lost from the schedule
+
+```{r q9-impact}
+set.seed(42)
+K <- 300
+schedule_cols <- c("b2b", "in34", "in46", "opp_b2b", "opp_strength")
+
+# Expected win probability when the listed schedule columns are replaced by K random draws
+# from the same season's league-wide games (team strength and home/away held fixed)
+neutral_prob <- function(cols) {
+  model_data %>%
+    group_by(season) %>%
+    group_modify(function(g, key) {
+      pool <- g[, cols]
+      idx <- matrix(sample(nrow(pool), nrow(g) * K, replace = TRUE), nrow(g))
+      p <- sapply(seq_len(K), function(k) {
+        nd <- g
+        nd[, cols] <- pool[idx[, k], ]
+        predict(logit_model, nd, type = "response")
+      })
+      tibble(team = g$team, gamedate = g$gamedate, p = rowMeans(p))
+    }) %>%
+    ungroup()
+}
+
+impact <- model_data %>%
+  select(season, team, gamedate, win) %>%
+  mutate(p_actual = predict(logit_model, model_data, type = "response")) %>%
+  left_join(neutral_prob(schedule_cols) %>% rename(p_neutral = p), by = c("season", "team", "gamedate")) %>%
+  left_join(neutral_prob("opp_strength") %>% rename(p_strength = p), by = c("season", "team", "gamedate")) %>%
+  left_join(neutral_prob(c("b2b", "in34", "in46", "opp_b2b")) %>% rename(p_rest = p), by = c("season", "team", "gamedate")) %>%
+  group_by(team) %>%
+  summarise(schedule_wins = sum(p_actual - p_neutral),
+            opponent_strength = sum(p_actual - p_strength),
+            rest_density = sum(p_actual - p_rest), .groups = "drop") %>%
+  arrange(desc(schedule_wins))
+
+cat(sprintf("League-wide total: %+.2f wins (should be about zero)\n", sum(impact$schedule_wins)))
+impact %>% mutate(across(where(is.numeric), ~ round(., 1))) %>% print(n = 30)
+```
+
+```{r q9-plot, fig.height = 7.5}
+p_q9 <- impact %>%
+  pivot_longer(c(opponent_strength, rest_density), names_to = "component", values_to = "wins") %>%
+  mutate(team = fct_reorder(team, schedule_wins),
+         component = recode(component, opponent_strength = "Opponent strength",
+                            rest_density = "Rest & density (own and opponent)")) %>%
+  ggplot(aes(team, wins, fill = component)) +
+  geom_col(width = 0.75) +
+  geom_point(data = impact %>% mutate(team = fct_reorder(team, schedule_wins)),
+             aes(team, schedule_wins), inherit.aes = FALSE, size = 1.8) +
+  geom_hline(yintercept = 0, color = "grey40") +
+  coord_flip() +
+  scale_fill_manual(values = c("Opponent strength" = "#257de0", "Rest & density (own and opponent)" = "#f47230")) +
+  labs(title = "Strength of schedule drives most schedule luck",
+       subtitle = "Wins gained (+) or lost (−) vs a league-typical schedule, 2019-20 to 2023-24 (dot = total)",
+       x = NULL, y = "Wins", fill = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"), legend.position = "bottom",
+        panel.grid.major.y = element_blank())
+p_q9
+```
+
+**Answer:** **Milwaukee was helped most (+4.1 wins)** and **San Antonio hurt most (−5.0 wins)** over the five seasons.
+
+Strength of schedule drives almost all of it: opponent strength moves teams by up to about ±4 wins, while rest and density move them by at most about ±1. The six most-helped teams all play in the Eastern Conference, and six of the eight most-hurt play in the West. That's consistent with the West being the stronger conference over this period, so West teams faced tougher opponents more often. The league-wide total is close to zero, as it should be: one team's easy schedule is another's hard one.
+
+```{r readme-figures, include = FALSE}
+fig_dir <- if (dir.exists("docs")) "docs/figures" else "../docs/figures"
+dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
+ggsave(file.path(fig_dir, "b2b_trend.png"), p_b2b, width = 9, height = 4.5, dpi = 130, bg = "white")
+ggsave(file.path(fig_dir, "same_opponent_series.png"), p_series, width = 9, height = 4.5, dpi = 130, bg = "white")
+ggsave(file.path(fig_dir, "okc_schedule.png"), p_okc, width = 10, height = 3.4, dpi = 130, bg = "white")
+ggsave(file.path(fig_dir, "schedule_wins.png"), p_q9, width = 9, height = 7.5, dpi = 130, bg = "white")
+ggsave(file.path(fig_dir, "q4_chance_test.png"), p_q4, width = 9, height = 4.5, dpi = 130, bg = "white")
+```
+
+# Revision log {#revision-log}
+
+What changed after the October 2025 submission, and why:
+
+| Section | Original | Revised | Why |
+| --- | --- | --- | --- |
+| Schedule visualizer (Q7) | Labelled `home = 0` as "home" | `home = 1` is home | The data codes home as 1 (e.g. OKC opened at DEN; the DEN row has `home = 1`), so home and road were swapped on the plot |
+| OKC brief (Q8) | Best: "long home stretch Nov 21 – Dec 7"; worst: January–February road trips | Best: Nov 8–17 homestand; hardest: Nov 25 – Dec 7 (6 of 7 on the road) | Followed from the swapped labels; rewritten from the corrected schedule, with travel miles added |
+| Schedule effect (Q9) | DET most helped (+2.2), LAC most hurt (−9.8); 29 of 30 teams negative | MIL most helped (+4.1), SAS most hurt (−5.0); league total ≈ 0 | The baseline was a schedule with no back-to-backs at all, which every team falls short of. Replacing every opponent with one average opponent also biased results through the curvature of the logistic function. The baseline is now the league-wide distribution of schedule situations. 4-in-6 is now handled consistently, and opponent back-to-backs were added. |
+| Is the CHA–NYK gap chance? (Q4) | "Not surprising and likely not due to chance" (no test) | Borderline (p ≈ 0.06) | Added a shuffle test; the evidence for a systematic gap is weaker than the original answer stated |
+| Back-to-back trend (Q6) | Raw counts; "steady downward trend since 2021-22" | Per-82-game counts; ~30% decline by 2018-19, flat since | Shortened seasons distorted raw counts; recent seasons are flat at ~13–14 |
+| Setup | Absolute `setwd()` path | Relative data path, with a clear message if data files are missing | Runs on any machine |
+
+Answers to Q1, Q2, Q3 and Q5 are unchanged.
+
+*AI assistance (Claude) was used during the original project for code review, debugging and plot formatting, as disclosed in the original submission.*
