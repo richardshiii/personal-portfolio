@@ -1,0 +1,9 @@
+numpy
+pandas>=2.0
+scikit-learn
+statsmodels>=0.14
+lightgbm>=4.0
+matplotlib
+plotly
+pytest
+jupyter

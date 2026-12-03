@@ -1,0 +1,11 @@
+output/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+.venv/
+.DS_Store
+
+# Synthetic sample data is generated, not committed: run `capforecast sample data/sample`
+data/sample/
