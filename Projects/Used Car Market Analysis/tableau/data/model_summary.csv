@@ -1,0 +1,198 @@
+manufacturer,model_family,body_group,listings,supply_rank,rank_within_make,median_price,median_age_years,median_miles
+acura,mdx,suv,122,70,1,17249,7,97168
+acura,tl,car,61,119,2,8500,12,127000
+acura,rdx,suv,59,122,3,24590,3,37793
+acura,tsx,car,46,141,4,8649,11,121563.5
+acura,tlx,car,32,190,5,27790,3,29174.5
+acura,ilx,car,30,193,6,19790,4,25878
+alfa-romeo,romeo,car,44,148,1,29894,3,22195
+audi,a4,car,119,73,1,12800,8,85007
+audi,q5,suv,79,103,2,18590,6,72000
+audi,a6,car,70,110,3,22494.5,5,53551.5
+audi,a3,car,39,167,4,17950,5,55000
+audi,q7,suv,38,171,5,26249.5,6,54474
+audi,s5,car,33,188,6,30990,6,46303
+bmw,3 series,car,308,16,1,12995,8.5,87183.5
+bmw,5 series,car,177,41,2,14500,8,84000
+bmw,x5,suv,130,67,3,19928,8,91117.5
+bmw,x3,suv,86,95,4,16997,7,74482
+bmw,4 series,car,65,113,5,26990,5,42753
+bmw,7 series,car,58,124,6,26967.5,7,72377
+bmw,x1,suv,41,155,7,15999,6,56806
+buick,enclave,suv,100,82,1,16994,6,95255
+buick,lacrosse,car,55,133,2,6995,11,89783
+buick,encore,suv,53,136,3,16900,4,29320
+buick,lucerne,car,33,188,4,6300,13,110000
+buick,regal,car,32,190,5,13500,5.5,64046
+cadillac,cts,car,89,92,1,14999,9,79667
+cadillac,srx,suv,77,105,2,14500,8,90000
+cadillac,escalade,suv,77,105,2,22999,8,108000
+cadillac,ats,car,37,176,4,19499,6,47000
+cadillac,xt5,suv,34,184,5,31283.5,3,25903
+cadillac,deville,car,30,193,6,3950,19,111334
+chevrolet,silverado 1500,pickup/truck,919,2,1,23995,8,107597
+chevrolet,silverado 2500/3500,pickup/truck,341,12,2,28975,8,120608
+chevrolet,equinox,suv,239,25,3,11860,6,97170
+chevrolet,malibu,car,215,27,4,8995,8,94740
+chevrolet,impala,car,203,32,5,6500,9,114815
+chevrolet,cruze,car,201,34,6,8340,7,89400
+chevrolet,tahoe,suv,191,36,7,12991,11,147565
+chevrolet,corvette,car,173,43,8,32000,13,35091
+chevrolet,camaro,car,153,56,9,23990,7,39859
+chevrolet,suburban,suv,133,65,10,10500,13,163300
+chevrolet,express van,van/minivan,133,65,10,18900,8,110998
+chevrolet,traverse,suv,121,72,12,13995,7,105162
+chevrolet,colorado,pickup/truck,96,86,13,22494,5,72992
+chevrolet,trax,suv,60,121,14,17545,3,20569
+chevrolet,trailblazer,suv,59,122,15,4450,16,159840
+chevrolet,sonic,car,58,124,16,7295,6.5,86986.5
+chevrolet,avalanche,pickup/truck,57,127,17,12700,14,158000
+chevrolet,cobalt,car,38,171,18,3347.5,14,135025
+chevrolet,spark,car,38,171,18,8949.5,6,45859
+chevrolet,hhr,unknown,36,178,20,3997.5,12,126352
+chrysler,town & country,van/minivan,136,63,1,7500,9.5,123625.5
+chrysler,200,car,88,94,2,8990,7,94843
+chrysler,300,car,86,95,3,17745,5,61043.5
+chrysler,pacifica,van/minivan,42,152,4,24995.5,4,40730.5
+chrysler,pt,car,40,160,5,2994,15,111646.5
+dodge,grand caravan,van/minivan,194,35,1,10240.5,7,107362
+dodge,charger,car,164,47,2,19957,6,65548
+dodge,challenger,car,103,80,3,28998,5,38399
+dodge,durango,suv,98,85,4,16215,8,101801.5
+dodge,journey,suv,89,92,5,11800,6,83818
+dodge,dart,car,53,136,6,8890,7,88798
+dodge,dakota,pickup/truck,45,143,7,6800,17,144660
+dodge,avenger,car,40,160,8,5975,9,115003.5
+ford,f-150,pickup/truck,1131,1,1,22999,7,105848
+ford,f-250 super duty,pickup/truck,444,6,2,25945,9,135000
+ford,f-350 super duty,pickup/truck,329,13,3,28900,9,125152
+ford,escape,suv,323,14,4,11000,7,94461
+ford,explorer,suv,317,15,5,14999,8,108631
+ford,mustang,car,279,20,6,17995,9,72000
+ford,fusion,car,267,21,7,8995,8,95987
+ford,focus,car,264,22,8,6945,8,95406
+ford,e-series van,van/minivan,206,31,9,12938.5,10.5,138533.5
+ford,super,pickup/truck,179,40,10,34990,7,101335
+ford,edge,suv,172,44,11,13500,7.5,94236
+ford,expedition,suv,162,48,12,9995,10,151141.5
+ford,taurus,car,142,59,13,5749.5,11,112500.5
+ford,f-450/550,pickup/truck,127,68,14,27900,12,121000
+ford,ranger,pickup/truck,122,70,15,7997,16,115667.5
+ford,transit,van/minivan,117,74,16,29977,3,40600
+ford,fiesta,car,69,111,17,7900,6,79694
+ford,transit connect,van/minivan,65,113,18,14950,6,82571
+ford,flex,suv,57,127,19,13995,7,100000
+ford,crown victoria,car,30,193,20,3500,14,117500
+gmc,sierra 1500,pickup/truck,385,10,1,27000,7,95000
+gmc,yukon,suv,185,37,2,15995,11,141075
+gmc,sierra 2500/3500,pickup/truck,167,46,3,33000,7,117000
+gmc,acadia,suv,140,60,4,15187,7.5,106047
+gmc,terrain,suv,81,102,5,14995,6,74849
+gmc,savana van,unknown,41,155,6,24990,4,37617
+gmc,envoy,suv,35,181,7,4800,16,157000
+gmc,canyon,pickup/truck,34,184,8,29339.5,5,53425
+honda,civic,car,466,5,1,7997.5,9,112198
+honda,accord,car,431,7,2,7900,11,126400
+honda,cr-v,suv,282,19,3,9997,10,117487
+honda,odyssey,van/minivan,180,39,4,7372.5,11,141263.5
+honda,pilot,suv,157,51,5,12985,9,131000
+honda,fit,car,54,135,6,8780,9,85565
+honda,ridgeline,pickup/truck,43,149,7,20900,7,75700
+hyundai,sonata,car,225,26,1,8995,8,97039
+hyundai,elantra,car,176,42,2,8995,6,92935
+hyundai,santa fe,suv,146,57,3,11965,8,98574
+hyundai,genesis,car,86,95,4,24295,5,43480
+hyundai,tucson,suv,57,127,5,12999,6,67500
+hyundai,accent,car,45,143,6,5950,8,92000
+hyundai,veloster,car,37,176,7,11695,6,60528
+infiniti,q50,car,45,143,1,24990,3,28278
+infiniti,qx60,suv,42,152,2,27290,4,38317.5
+infiniti,g37,car,40,160,3,11124.5,11,102833.5
+infiniti,g35,car,36,178,4,5500,16,150749.5
+jeep,wrangler,suv,526,4,1,24999.5,8,79967
+jeep,grand cherokee,suv,302,17,2,14810,8,108321
+jeep,cherokee,suv,137,61,3,15400,6,81000
+jeep,liberty,suv,94,88,4,6000,13.5,134844.5
+jeep,compass,suv,85,98,5,13750,5,74432
+jeep,patriot,suv,77,105,6,8995,7,104000
+jeep,renegade,suv,62,118,7,17984.5,4,43000
+kia,soul,car,154,55,1,9900,6,83191.5
+kia,optima,car,117,74,2,11990,6,84000
+kia,sorento,suv,109,79,3,11995,7,100020
+kia,forte,car,61,119,4,9900,5,71000
+kia,sportage,suv,56,131,5,14050,5,71571
+kia,rio,car,36,178,6,7949.5,6,93604
+lexus,rx,suv,137,61,1,13900,11,106707
+lexus,es,car,114,76,2,11497,11,101340.5
+lexus,is,car,110,78,3,17992.5,8.5,76798
+lexus,gs,car,65,113,4,19990,8,86516
+lexus,nx,car,41,155,5,29590,3,27507
+lexus,ls,car,41,155,5,23395,9,83882
+lexus,gx,suv,39,167,7,28800,9,109000
+lincoln,mkz,car,65,113,1,17995,5,42383
+lincoln,navigator,suv,45,143,2,20999,7,100315
+lincoln,mkx,suv,43,149,3,19999,5,76612
+lincoln,town,car,35,181,4,6500,17,106650
+mazda,mazda3,car,125,69,1,7650,9,114600
+mazda,mazda6,car,57,127,2,8995,7,94851
+mazda,cx-5,suv,55,133,3,18998,5,49391
+mazda,mx-5 miata,car,53,136,4,22950,5,23483
+mazda,cx-9,suv,38,171,5,11495,8,110347
+mercedes-benz,c-class,car,158,50,1,13999,8,81940
+mercedes-benz,e-class,car,136,63,2,15997,9,92108.5
+mercedes-benz,s-class,car,73,109,3,23590,10,81480
+mercedes-benz,gl-class,suv,40,160,4,18994.5,8.5,101962.5
+mercedes-benz,sl-class,car,39,167,5,19990,14,77031
+mercedes-benz,m-class,suv,34,184,6,19640,7,89868
+mini,cooper,car,93,90,1,8450,9,91345
+mitsubishi,outlander,suv,99,83,1,17995,3,35813
+mitsubishi,mirage,car,32,190,2,9999.5,2.5,25556
+nissan,altima,car,295,18,1,8500,7,99000
+nissan,rogue,suv,203,32,2,13900,5,79000
+nissan,sentra,car,170,45,3,8250,6,81877.5
+nissan,frontier,pickup/truck,101,81,4,16700,8,91337
+nissan,versa,car,99,83,5,6995,6,77921
+nissan,murano,suv,93,90,6,8700,10,118318
+nissan,pathfinder,suv,84,99,7,13995,7,103640.5
+nissan,maxima,car,83,100,8,8995,9,111000
+nissan,titan,pickup/truck,76,108,9,24201,5,79397.5
+nissan,armada,suv,41,155,10,14495,7,124488
+nissan,xterra,suv,40,160,11,5997.5,15,154366
+nissan,leaf,car,38,171,12,11986.5,5.5,27798
+pontiac,g6,car,56,131,1,4497.5,13,131052
+porsche,cayenne,suv,40,160,1,28500,8,82350
+ram,ram 1500,pickup/truck,598,3,1,26945,6,81671.5
+ram,ram 2500/3500,pickup/truck,418,8,2,34998,7,120418
+ram,pickup,pickup/truck,50,140,3,24993,5.5,88508.5
+ram,promaster,van/minivan,40,160,4,25993.5,4,85361
+rover,sport,suv,43,149,1,19975,8,80850
+rover,evoque,suv,34,184,2,24990,6,46577
+rover,discovery,suv,30,193,3,30494.5,4,36472
+saturn,vue,suv,30,193,1,3947.5,14,148646
+subaru,outback,car,185,37,1,9998,10,124588
+subaru,forester,suv,161,49,2,9850,9,116001
+subaru,impreza,car,156,52,3,10597.5,9,101998.5
+subaru,legacy,car,96,86,4,8197.5,8.5,123475.5
+subaru,wrx,car,83,100,5,25988,5,51337
+toyota,camry,car,413,9,1,7995,11,120695
+toyota,tacoma,pickup/truck,366,11,2,24993,8,88453.5
+toyota,corolla,car,243,23,3,8750,9,112805
+toyota,tundra,pickup/truck,241,24,4,25500,8,110000
+toyota,rav4,suv,211,29,5,14995,7,94061
+toyota,prius,car,210,30,6,7900,10,127193
+toyota,4runner,suv,156,52,7,23249.5,8,109476.5
+toyota,sienna,van/minivan,156,52,7,8725,11.5,134720.5
+toyota,highlander,suv,145,58,9,12500,11,128000
+toyota,scion,car,113,77,10,8200,10,99366
+toyota,avalon,car,58,124,11,8547.5,12.5,130911
+toyota,sequoia,suv,46,141,12,8200,15.5,182823.5
+toyota,yaris,car,45,143,13,6999,9,93409
+toyota,fj,suv,35,181,14,23950,11,124670
+volkswagen,jetta,car,212,28,1,8725,7,92121
+volkswagen,passat,car,94,88,2,9000,8,88923
+volkswagen,golf,car,78,104,3,16990,5,58706.5
+volkswagen,tiguan,suv,66,112,4,17841.5,4,46347
+volkswagen,beetle,car,51,139,5,14546,8,84112
+volvo,s60,car,64,117,1,13992.5,7,78140
+volvo,xc90,suv,42,152,2,9747.5,9.5,116882.5
+volvo,xc60,suv,39,167,3,17495,6,79658

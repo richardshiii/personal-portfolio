@@ -1,0 +1,16 @@
+factor,level,listings,price_vs_peers
+title status,lien,106,0.973
+title status,salvage,197,0.748
+title status,clean,16861,0.996
+title status,rebuilt,427,0.832
+title status,missing,4,0.684
+condition,salvage,15,0.636
+condition,good,4241,0.973
+condition,like new,1080,1.002
+condition,fair,128,0.605
+condition,excellent,4790,0.985
+condition,new,37,0.968
+mileage,1 Under 50K mi,5040,1.065
+mileage,2 50K-100K mi,5040,1.046
+mileage,4 150K mi and up,3165,0.839
+mileage,3 100K-150K mi,4708,0.959

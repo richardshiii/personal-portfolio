@@ -1,0 +1,457 @@
+manufacturer,model_family,vehicle_age,listings,median_price
+bmw,3 series,1,9,37995
+bmw,3 series,3,31,24990
+bmw,3 series,4,18,23640
+bmw,3 series,5,11,21500
+bmw,3 series,6,26,17978
+bmw,3 series,7,20,14998.5
+bmw,3 series,8,37,14495
+bmw,3 series,9,7,15500
+bmw,3 series,10,43,10495
+bmw,3 series,11,7,8995
+bmw,3 series,12,9,7999
+bmw,3 series,13,17,7999
+bmw,3 series,14,23,7999
+bmw,3 series,15,14,6450
+bmw,3 series,17,6,6499.5
+bmw,3 series,18,6,3200
+bmw,3 series,20,5,2250
+chevrolet,equinox,1,10,22234
+chevrolet,equinox,2,15,19717
+chevrolet,equinox,3,31,20999
+chevrolet,equinox,4,22,15248
+chevrolet,equinox,5,20,13813
+chevrolet,equinox,6,25,12995
+chevrolet,equinox,7,20,10765
+chevrolet,equinox,8,13,8990
+chevrolet,equinox,9,19,8160
+chevrolet,equinox,10,20,6999
+chevrolet,equinox,11,19,6950
+chevrolet,equinox,12,5,4500
+chevrolet,equinox,13,5,6950
+chevrolet,equinox,15,5,3950
+chevrolet,silverado 1500,0,8,47469
+chevrolet,silverado 1500,1,57,44575
+chevrolet,silverado 1500,2,61,44999
+chevrolet,silverado 1500,3,43,34999
+chevrolet,silverado 1500,4,66,34261
+chevrolet,silverado 1500,5,52,30989
+chevrolet,silverado 1500,6,82,29984
+chevrolet,silverado 1500,7,88,26937
+chevrolet,silverado 1500,8,51,21500
+chevrolet,silverado 1500,9,45,18988
+chevrolet,silverado 1500,10,53,16995
+chevrolet,silverado 1500,11,34,14947.5
+chevrolet,silverado 1500,12,29,13372
+chevrolet,silverado 1500,13,39,12950
+chevrolet,silverado 1500,14,38,11497.5
+chevrolet,silverado 1500,15,27,9700
+chevrolet,silverado 1500,16,25,9995
+chevrolet,silverado 1500,17,23,8200
+chevrolet,silverado 1500,18,19,6500
+chevrolet,silverado 1500,19,17,8991
+chevrolet,silverado 1500,20,15,5000
+chevrolet,silverado 2500/3500,1,14,64521.5
+chevrolet,silverado 2500/3500,2,13,49900
+chevrolet,silverado 2500/3500,3,20,47995
+chevrolet,silverado 2500/3500,4,23,39995
+chevrolet,silverado 2500/3500,5,25,39598
+chevrolet,silverado 2500/3500,6,48,38900
+chevrolet,silverado 2500/3500,7,11,39995
+chevrolet,silverado 2500/3500,8,35,24900
+chevrolet,silverado 2500/3500,9,27,29000
+chevrolet,silverado 2500/3500,10,21,24900
+chevrolet,silverado 2500/3500,11,5,19500
+chevrolet,silverado 2500/3500,12,6,25997
+chevrolet,silverado 2500/3500,13,12,21500
+chevrolet,silverado 2500/3500,14,17,18998
+chevrolet,silverado 2500/3500,15,16,19000
+chevrolet,silverado 2500/3500,16,8,13000
+chevrolet,silverado 2500/3500,17,12,9494
+chevrolet,silverado 2500/3500,18,7,14995
+chevrolet,silverado 2500/3500,19,8,14400
+chevrolet,silverado 2500/3500,20,5,8000
+ford,escape,1,14,25490.5
+ford,escape,2,9,20995
+ford,escape,3,41,18988
+ford,escape,4,31,16900
+ford,escape,5,15,15500
+ford,escape,6,21,12995
+ford,escape,7,37,11988
+ford,escape,8,38,9995
+ford,escape,9,24,7972.5
+ford,escape,10,13,6949
+ford,escape,11,10,5950
+ford,escape,12,15,5300
+ford,escape,13,18,5649.5
+ford,escape,15,12,3999.5
+ford,escape,16,9,4950
+ford,explorer,1,19,42981
+ford,explorer,2,5,36900
+ford,explorer,3,22,30491.5
+ford,explorer,4,38,26245.5
+ford,explorer,5,26,19998
+ford,explorer,6,22,19243.5
+ford,explorer,7,22,16600
+ford,explorer,8,31,13695
+ford,explorer,9,5,11500
+ford,explorer,10,10,8995
+ford,explorer,11,15,6999
+ford,explorer,12,7,11999
+ford,explorer,13,13,5999
+ford,explorer,14,14,7739.5
+ford,explorer,16,12,6449.5
+ford,explorer,17,10,3150
+ford,explorer,18,17,2999
+ford,explorer,19,9,3000
+ford,f-150,1,59,46273
+ford,f-150,2,55,39995
+ford,f-150,3,127,37313
+ford,f-150,4,81,34995
+ford,f-150,5,80,30998
+ford,f-150,6,85,28950
+ford,f-150,7,94,22997
+ford,f-150,8,123,20900
+ford,f-150,9,54,17997.5
+ford,f-150,10,40,16490
+ford,f-150,11,61,14995
+ford,f-150,12,28,12400
+ford,f-150,13,33,10995
+ford,f-150,14,33,10650
+ford,f-150,15,29,8500
+ford,f-150,16,16,6999.5
+ford,f-150,17,30,6995
+ford,f-150,18,15,4000
+ford,f-150,19,16,7446.5
+ford,f-150,20,14,5950
+ford,f-250 super duty,1,9,68250
+ford,f-250 super duty,2,21,50885
+ford,f-250 super duty,3,14,51997.5
+ford,f-250 super duty,4,43,51995
+ford,f-250 super duty,5,33,37995
+ford,f-250 super duty,6,40,34657
+ford,f-250 super duty,7,25,34777
+ford,f-250 super duty,8,20,31995
+ford,f-250 super duty,9,33,25995
+ford,f-250 super duty,10,28,24995
+ford,f-250 super duty,11,9,24900
+ford,f-250 super duty,12,13,15953
+ford,f-250 super duty,13,24,14000
+ford,f-250 super duty,14,7,14995
+ford,f-250 super duty,15,18,15497
+ford,f-250 super duty,16,11,8200
+ford,f-250 super duty,17,9,13000
+ford,f-250 super duty,18,6,13000
+ford,f-250 super duty,19,15,13900
+ford,f-250 super duty,20,16,9925
+ford,f-350 super duty,1,7,81999
+ford,f-350 super duty,2,19,59980
+ford,f-350 super duty,3,13,64054
+ford,f-350 super duty,4,29,62990
+ford,f-350 super duty,5,25,40000
+ford,f-350 super duty,6,30,35997
+ford,f-350 super duty,7,10,35997
+ford,f-350 super duty,8,15,29998
+ford,f-350 super duty,9,21,27995
+ford,f-350 super duty,10,19,29999
+ford,f-350 super duty,11,8,20495
+ford,f-350 super duty,12,7,18000
+ford,f-350 super duty,13,24,13950
+ford,f-350 super duty,15,11,8950
+ford,f-350 super duty,16,12,12750
+ford,f-350 super duty,17,18,12550
+ford,f-350 super duty,18,7,24900
+ford,f-350 super duty,19,7,12000
+ford,f-350 super duty,20,6,12750
+ford,focus,3,20,15590
+ford,focus,4,25,13495
+ford,focus,5,28,10908.5
+ford,focus,6,17,7995
+ford,focus,7,37,7950
+ford,focus,8,14,7245
+ford,focus,9,31,5995
+ford,focus,10,5,4795
+ford,focus,11,13,4000
+ford,focus,12,15,4399
+ford,focus,13,12,3997
+ford,focus,14,16,3500
+ford,focus,15,7,3000
+ford,focus,16,8,2847
+ford,focus,18,7,2500
+ford,fusion,1,8,24741.5
+ford,fusion,2,10,18948.5
+ford,fusion,3,15,17590
+ford,fusion,4,28,14984.5
+ford,fusion,5,27,12995
+ford,fusion,6,20,11706
+ford,fusion,7,15,10995
+ford,fusion,8,25,9900
+ford,fusion,9,38,6000
+ford,fusion,10,24,7247.5
+ford,fusion,11,33,6000
+ford,fusion,12,5,5850
+ford,fusion,13,10,4450
+ford,fusion,14,7,4200
+ford,mustang,1,22,39590
+ford,mustang,2,16,39195
+ford,mustang,3,12,32945
+ford,mustang,4,23,28975
+ford,mustang,5,12,22393
+ford,mustang,6,22,27746
+ford,mustang,7,18,14549.5
+ford,mustang,8,8,22944
+ford,mustang,9,16,14495
+ford,mustang,10,8,15241
+ford,mustang,11,13,12495
+ford,mustang,12,7,13990
+ford,mustang,13,11,10999
+ford,mustang,14,9,10785
+ford,mustang,15,7,9999
+ford,mustang,16,9,8000
+ford,mustang,17,9,7900
+ford,mustang,18,8,7496
+ford,mustang,19,5,7850
+gmc,sierra 1500,0,6,57940
+gmc,sierra 1500,1,21,61995
+gmc,sierra 1500,2,30,53247.5
+gmc,sierra 1500,3,32,43275
+gmc,sierra 1500,4,29,34991
+gmc,sierra 1500,5,16,36638.5
+gmc,sierra 1500,6,38,31651
+gmc,sierra 1500,7,47,26995
+gmc,sierra 1500,8,27,21999
+gmc,sierra 1500,9,23,19990
+gmc,sierra 1500,10,16,16997
+gmc,sierra 1500,11,9,14900
+gmc,sierra 1500,12,17,13950
+gmc,sierra 1500,13,10,11875
+gmc,sierra 1500,14,7,10985
+gmc,sierra 1500,15,5,13999
+gmc,sierra 1500,16,7,12000
+gmc,sierra 1500,17,8,7448.5
+gmc,sierra 1500,18,5,9999
+gmc,sierra 1500,19,7,7995
+honda,accord,2,15,25237
+honda,accord,3,18,25499
+honda,accord,4,32,19984
+honda,accord,5,11,19488
+honda,accord,6,24,13975.5
+honda,accord,7,20,11995
+honda,accord,8,19,12495
+honda,accord,9,33,8990
+honda,accord,10,23,8795
+honda,accord,11,28,7500
+honda,accord,12,25,6700
+honda,accord,13,44,6425
+honda,accord,14,27,5500
+honda,accord,15,20,4250
+honda,accord,16,17,4500
+honda,accord,17,14,3700
+honda,accord,18,11,3200
+honda,accord,19,10,2775
+honda,accord,20,9,2350
+honda,civic,1,12,24990
+honda,civic,2,30,19250
+honda,civic,3,20,19770.5
+honda,civic,4,27,18883
+honda,civic,5,15,14795
+honda,civic,6,26,12880
+honda,civic,7,27,11995
+honda,civic,8,39,9995
+honda,civic,9,42,7995
+honda,civic,10,25,7988
+honda,civic,11,19,6470
+honda,civic,12,31,5900
+honda,civic,13,27,5950
+honda,civic,14,17,4995
+honda,civic,15,26,4962.5
+honda,civic,16,14,4697.5
+honda,civic,17,20,3600
+honda,civic,18,8,2787.5
+honda,civic,19,10,3162.5
+honda,civic,20,8,2995
+honda,cr-v,2,12,28495.5
+honda,cr-v,3,18,24886
+honda,cr-v,4,7,23976
+honda,cr-v,5,15,17693
+honda,cr-v,6,14,17744
+honda,cr-v,7,19,14999
+honda,cr-v,8,20,13972.5
+honda,cr-v,9,13,12950
+honda,cr-v,10,31,9700
+honda,cr-v,11,17,8500
+honda,cr-v,12,12,8473
+honda,cr-v,13,21,7500
+honda,cr-v,14,22,7497.5
+honda,cr-v,15,8,6745
+honda,cr-v,16,12,5597.5
+honda,cr-v,17,15,5499
+honda,cr-v,18,9,3600
+honda,cr-v,19,5,3995
+jeep,grand cherokee,1,7,38999
+jeep,grand cherokee,2,11,35988
+jeep,grand cherokee,3,30,29960
+jeep,grand cherokee,4,17,25750
+jeep,grand cherokee,5,10,26168
+jeep,grand cherokee,6,32,19995
+jeep,grand cherokee,7,31,18990
+jeep,grand cherokee,8,12,15475
+jeep,grand cherokee,9,20,12500
+jeep,grand cherokee,10,19,12999
+jeep,grand cherokee,11,8,7972.5
+jeep,grand cherokee,13,15,7995
+jeep,grand cherokee,14,10,6099.5
+jeep,grand cherokee,15,13,5950
+jeep,grand cherokee,16,9,4900
+jeep,grand cherokee,17,12,4824.5
+jeep,grand cherokee,18,5,4000
+jeep,grand cherokee,19,9,3995
+jeep,wrangler,0,6,27970
+jeep,wrangler,1,23,44000
+jeep,wrangler,2,16,44245
+jeep,wrangler,3,48,36997
+jeep,wrangler,4,34,32246
+jeep,wrangler,5,44,30295
+jeep,wrangler,6,38,31590
+jeep,wrangler,7,38,28174.5
+jeep,wrangler,8,39,23995
+jeep,wrangler,9,40,23697.5
+jeep,wrangler,10,24,21225
+jeep,wrangler,11,29,19998
+jeep,wrangler,12,20,16735
+jeep,wrangler,13,26,15985
+jeep,wrangler,14,14,15250
+jeep,wrangler,15,10,12750
+jeep,wrangler,16,11,15900
+jeep,wrangler,17,9,21870
+jeep,wrangler,18,12,10500
+jeep,wrangler,20,5,10000
+nissan,altima,1,8,18997.5
+nissan,altima,2,18,20000
+nissan,altima,3,21,16995
+nissan,altima,4,25,13999
+nissan,altima,5,25,10299
+nissan,altima,6,34,10495
+nissan,altima,7,16,9495
+nissan,altima,8,37,7999
+nissan,altima,9,17,6500
+nissan,altima,10,9,6500
+nissan,altima,11,8,5935
+nissan,altima,12,18,5425
+nissan,altima,13,26,4150
+nissan,altima,14,6,4250
+nissan,altima,15,8,3622.5
+nissan,altima,16,8,4048.5
+ram,ram 1500,0,5,65402
+ram,ram 1500,1,36,45497.5
+ram,ram 1500,2,60,38941.5
+ram,ram 1500,3,57,35000
+ram,ram 1500,4,85,33900
+ram,ram 1500,5,43,27250
+ram,ram 1500,6,61,25000
+ram,ram 1500,7,58,24842.5
+ram,ram 1500,8,33,22944
+ram,ram 1500,9,22,17772.5
+ram,ram 1500,10,21,16250
+ram,ram 1500,11,11,15995
+ram,ram 1500,12,5,14500
+ram,ram 1500,13,11,8895
+ram,ram 1500,14,11,12888
+ram,ram 1500,15,8,11311
+ram,ram 1500,16,11,11000
+ram,ram 1500,17,12,6523.5
+ram,ram 1500,18,10,6497.5
+ram,ram 1500,19,9,6000
+ram,ram 1500,20,5,3999
+ram,ram 2500/3500,1,17,65995
+ram,ram 2500/3500,2,19,52990
+ram,ram 2500/3500,3,39,49999
+ram,ram 2500/3500,4,38,45982.5
+ram,ram 2500/3500,5,30,47465
+ram,ram 2500/3500,6,38,40749.5
+ram,ram 2500/3500,7,36,40499.5
+ram,ram 2500/3500,8,25,34900
+ram,ram 2500/3500,9,31,30000
+ram,ram 2500/3500,10,8,26997
+ram,ram 2500/3500,11,5,32995
+ram,ram 2500/3500,13,13,24950
+ram,ram 2500/3500,14,17,22995
+ram,ram 2500/3500,15,17,19995
+ram,ram 2500/3500,16,15,19500
+ram,ram 2500/3500,17,11,20000
+ram,ram 2500/3500,18,10,18250
+ram,ram 2500/3500,19,8,12075
+ram,ram 2500/3500,20,12,8950
+toyota,camry,1,8,27490.5
+toyota,camry,2,17,24995
+toyota,camry,3,28,22247
+toyota,camry,4,20,16897.5
+toyota,camry,5,19,15222
+toyota,camry,6,21,14990
+toyota,camry,7,20,12947.5
+toyota,camry,8,18,10549.5
+toyota,camry,9,25,9995
+toyota,camry,10,30,7937.5
+toyota,camry,11,16,6327.5
+toyota,camry,12,37,6300
+toyota,camry,13,18,6700
+toyota,camry,14,38,5400
+toyota,camry,15,12,5725
+toyota,camry,16,14,4300
+toyota,camry,17,18,3860
+toyota,camry,18,11,4000
+toyota,camry,19,8,3600
+toyota,camry,20,5,2990
+toyota,corolla,1,21,20590
+toyota,corolla,2,8,18597.5
+toyota,corolla,3,19,15988
+toyota,corolla,4,16,15750
+toyota,corolla,5,10,12200
+toyota,corolla,6,11,11438
+toyota,corolla,7,17,9995
+toyota,corolla,8,9,9995
+toyota,corolla,9,13,8250
+toyota,corolla,10,11,7500
+toyota,corolla,11,19,7490
+toyota,corolla,12,18,5700
+toyota,corolla,14,13,4300
+toyota,corolla,15,12,4650
+toyota,corolla,16,6,4650
+toyota,corolla,17,14,3497.5
+toyota,corolla,18,6,3797.5
+toyota,tacoma,1,15,40363
+toyota,tacoma,2,28,36245.5
+toyota,tacoma,3,33,36900
+toyota,tacoma,4,35,33398
+toyota,tacoma,5,30,29918
+toyota,tacoma,6,21,29750
+toyota,tacoma,7,13,27500
+toyota,tacoma,8,26,24993.5
+toyota,tacoma,9,23,22990
+toyota,tacoma,10,16,17947.5
+toyota,tacoma,11,13,16999
+toyota,tacoma,12,9,16199
+toyota,tacoma,13,14,15700
+toyota,tacoma,14,10,14999.5
+toyota,tacoma,15,19,14500
+toyota,tacoma,16,7,12995
+toyota,tacoma,17,9,12750
+toyota,tacoma,18,11,10500
+toyota,tacoma,20,12,11675
+toyota,tundra,1,11,45988
+toyota,tundra,2,9,45590
+toyota,tundra,3,16,43459.5
+toyota,tundra,4,19,38997
+toyota,tundra,5,22,32992.5
+toyota,tundra,6,17,37583
+toyota,tundra,7,17,31495
+toyota,tundra,8,14,23245
+toyota,tundra,9,11,26990
+toyota,tundra,10,12,17099.5
+toyota,tundra,11,13,18999
+toyota,tundra,13,18,16994.5
+toyota,tundra,14,9,12500
+toyota,tundra,15,10,14742
+toyota,tundra,16,11,14995
+toyota,tundra,17,11,10000
+toyota,tundra,19,9,7900

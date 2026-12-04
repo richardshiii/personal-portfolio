@@ -1,0 +1,11 @@
+step,rows_removed,pct_of_raw,rows_remaining
+01 price missing or under $500 (placeholder prices),3975,9.43,38185
+"02 price over $250,000 (typos like 1234567)",11,0.03,38174
+"03 model year missing, before 1990, or in the future",1199,2.84,36975
+"04 odometer missing or over 500,000 miles",305,0.72,36670
+05 odometer under 100 on a car older than a year,260,0.62,36410
+06 make or model unknown,819,1.94,35591
+07 sold for parts only,7,0.02,35584
+09 price under 30% of similar listings (down-payment or monthly ads),441,1.05,35143
+10 duplicate listing (same VIN),5409,12.83,29734
+"11 duplicate listing (same car details, no VIN)",476,1.13,29258

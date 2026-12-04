@@ -1,0 +1,13 @@
+measure,value
+rows in clean table,29258
+pct with condition,60.3
+pct with body type,78.1
+pct with drive,72.1
+pct with paint color,71.7
+pct with cylinders,60.7
+pct with size,31.1
+pct with seller type,0.0
+pct with a valid VIN,57.9
+pct make filled in by cleaning,0.8
+pct model family from a rule,42.2
+distinct make + model families,959

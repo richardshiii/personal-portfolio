@@ -1,0 +1,26 @@
+manufacturer,model_family,body_group,listings,pct_price_change_per_year,r_squared
+bmw,3 series,car,273,-11.2,0.70
+chevrolet,equinox,suv,232,-11.8,0.79
+chevrolet,silverado 1500,pickup/truck,765,-10.9,0.69
+chevrolet,silverado 2500/3500,pickup/truck,293,-8.5,0.53
+ford,escape,suv,301,-12.2,0.69
+ford,explorer,suv,253,-13.8,0.75
+ford,f-150,pickup/truck,982,-11.5,0.70
+ford,f-250 super duty,pickup/truck,337,-10.5,0.62
+ford,f-350 super duty,pickup/truck,242,-12.1,0.71
+ford,focus,car,240,-13.2,0.65
+ford,fusion,car,266,-12.5,0.73
+ford,mustang,car,204,-10.0,0.50
+gmc,sierra 1500,pickup/truck,327,-12.2,0.72
+honda,accord,car,343,-12.1,0.78
+honda,civic,car,383,-11.3,0.76
+honda,cr-v,suv,233,-11.3,0.85
+jeep,grand cherokee,suv,239,-13.4,0.80
+jeep,wrangler,suv,443,-7.9,0.69
+nissan,altima,car,276,-11.4,0.67
+ram,ram 1500,pickup/truck,522,-10.3,0.68
+ram,ram 2500/3500,pickup/truck,334,-8.1,0.45
+toyota,camry,car,327,-11.5,0.78
+toyota,corolla,car,201,-10.4,0.84
+toyota,tacoma,pickup/truck,305,-7.8,0.69
+toyota,tundra,pickup/truck,198,-8.9,0.59

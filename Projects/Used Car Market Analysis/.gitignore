@@ -1,0 +1,8 @@
+# raw Kaggle data is never committed (see data/README.md)
+data/raw/
+# listing-level export: rebuild with scripts/export_for_tableau.sh
+tableau/data/listings_clean.csv
+# Tableau workbooks are published to Tableau Public instead
+*.twbx
+.DS_Store
+__pycache__/
