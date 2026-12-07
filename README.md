@@ -2,7 +2,7 @@
 
 Data analyst with two master's degrees from Northeastern University (Data Analytics Engineering, GPA 3.73; Analytics). This repository holds my end-to-end analytics projects, my SQL, pandas and algorithm practice, and my current resume.
 
-**Core skills:** SQL (PostgreSQL, MySQL, BigQuery) · Python (pandas, scikit-learn, PyTorch, statsmodels, LightGBM) · R (tidyverse, Plotly) · Tableau · Excel · Azure Data Factory · Git · Java (learning)
+**Core skills:** SQL (PostgreSQL, MySQL, BigQuery) · Python (pandas, scikit-learn, PyTorch, statsmodels, LightGBM) · R (tidyverse, Plotly) · Tableau · Excel · Azure Data Factory · Git · Java (OOP, Collections, JDBC)
 
 ---
 
